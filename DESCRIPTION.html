@@ -1,82 +1,55 @@
-<p style="text-align: center;">Extra random drops from blocks, mobs and Pok&eacute;mon, all set up in one config file.<br><strong>By default mined stone drops ores.</strong> See Default config if your world still has normal ores.<br>Made for my <a style="color: #3598db;" href="https://www.curseforge.com/minecraft/modpacks/nekoropolia" target="_blank" rel="nofollow noopener">Nekoro Pokemon</a> modpack, but it works with any items from any mod.</p>
-<p style="text-align: center;"><strong>Required on the server. Optional on the client, where it adds the JEI tab.</strong></p>
-<h2 style="text-align: center;"><span style="color: #b96ad9; font-size: 18pt;">Work in progress</span></h2>
-<p style="text-align: center;">All my projects are being prepared for a big update of my modpack. I'm changing them step by step so they fit together, and they should be ready by the end of this year.<br>Many graphics are temporary until the mechanics of all my mods are finished.</p>
-<p style="text-align: center;">Found a bug, have an idea, or need this mod on another loader or Minecraft version?<br>Tell me in the comments or on <a style="color: #3598db;" href="https://discord.gg/QxRtHCJ57R" target="_blank" rel="nofollow noopener">Discord</a>.</p>
-<h2><span style="color: #b96ad9; font-size: 18pt;">Features</span></h2>
+<p style="text-align: center;">Extra drops from blocks, mobs and Pok&eacute;mon, set in one config file.<br><strong>Required on the server.<br>Optional on the client, where it adds a <a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/jei" target="_blank" rel="nofollow noopener">JEI</a> tab.</strong></p>
+<p style="text-align: center;">Report bugs and share ideas in the comments or on <a style="color: #3598db;" href="https://discord.gg/QxRtHCJ57R" target="_blank" rel="nofollow noopener">Discord</a>.</p>
+<p><span style="font-size: 14pt;"><strong>My projects</strong></span></p>
+<div class="spoiler">
+<ul>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/modpacks/nekoropolia" target="_blank" rel="nofollow noopener"><strong>Nekoro Pokemon</strong></a>: The Cobblemon modpack all my projects are made for.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-g" target="_blank" rel="nofollow noopener"><strong>Nekoro Gear</strong></a>: Crystals, metals, gear and building blocks.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-c" target="_blank" rel="nofollow noopener"><strong>Nekoro Coins</strong></a>: Coins for quests, shops and loot boxes.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-s" target="_blank" rel="nofollow noopener"><strong>Nekoro Shop</strong></a>: A server shop and a player market that use coins.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-ce" target="_blank" rel="nofollow noopener"><strong>Nekoro Collector Edition</strong></a>: Copies of the building blocks you collect, plus bags.</li>
+<li><a style="color: #e03e2d;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-rd" target="_blank" rel="nofollow noopener"><strong>Nekoro Random Drop</strong></a>: Extra drops from blocks, mobs and Pok&eacute;mon.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-ws" target="_blank" rel="nofollow noopener"><strong>Nekoro World Setup</strong></a>: Rules for the world, mobs and recipes.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-qol" target="_blank" rel="nofollow noopener"><strong>Nekoro Quality of Life</strong></a>: Small changes that can each be turned off.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/nekoro-ftbcci" target="_blank" rel="nofollow noopener"><strong>Nekoro FTB Chunks - Cobblemon Icons</strong></a>: Pok&eacute;mon icons on the FTB Chunks map.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/texture-packs/nekoro-dm" target="_blank" rel="nofollow noopener"><strong>Nekoro Dark Mode</strong></a>: A dark interface in several colors.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/texture-packs/nekoro-eb" target="_blank" rel="nofollow noopener"><strong>Nekoro Enchanted Books</strong></a>: A different look for every enchanted book.</li>
+<li><a style="color: #3598db;" href="https://www.curseforge.com/minecraft/texture-packs/nekoro-f" target="_blank" rel="nofollow noopener"><strong>Nekoro Font</strong></a>: A new font.</li>
+</ul>
+</div>
+<p><span style="font-size: 14pt;"><strong>Features</strong></span></p>
+<div class="spoiler">
+<ul>
+<li>Rules for blocks, mobs and Pok&eacute;mon, by id, tag or Pok&eacute;mon type.</li>
+<li>Items, experience or both, at any chance.</li>
+<li>Fortune, Looting and Silk Touch can raise the chance.</li>
+<li>A rule can need a tool tier, a height, a dimension or a biome.</li>
+<li>Chosen tools can multiply the chance.</li>
+<li>Drops go on the ground or straight into the inventory.</li>
+<li>Rules for mods that are not installed are skipped.</li>
+<li>The JEI tab shows where every item drops.</li>
+</ul>
+</div>
 <p><span style="font-size: 14pt;"><strong>Default config</strong></span></p>
 <div class="spoiler">
 <ul>
-<li>Mined stone and deepslate drop coal, iron, copper, gold, redstone, lapis, diamonds and emeralds about as often as vanilla ore generation would give them at that height, plus amethyst, quartz and a tiny chance of netherite scrap.</li>
-<li>Deepslate drops twice as often, and below Y 0 every kind can drop.</li>
-<li>Emeralds are more common in mountains and gold in badlands.</li>
-<li>The right pickaxe tier is needed, like for real ores.</li>
-<li>A pickaxe of the ore's own material doubles its chance: an iron pickaxe for iron, a golden one for gold, a diamond one for diamonds.</li>
-<li>With Nekoro Gear installed its metal nuggets drop as often as a vanilla ore of the same rarity, (half as often from Y 0 up), and its crystal shards twice as often as netherite scrap, only from deepslate below Y 0. Its pickaxes give the same bonus for their own material. Without Nekoro Gear these rules are skipped.</li>
-<li>This is meant for worlds without ores, for example with ore removal in Nekoro World Setup. If your world still generates ores, delete these rules or you get ores twice.</li>
+<li>Mined stone and deepslate drop ores, about as often as vanilla ore generation would place them.</li>
+<li>Delete these rules if your world still generates ores.</li>
+<li>With Nekoro Gear, its crystals and metals drop too.</li>
 </ul>
 </div>
-<p><span style="font-size: 14pt;"><strong>Rules</strong></span></p>
-<div class="spoiler">
-<ul>
-<li>Drops from mined blocks and killed mobs, by id or by tag.</li>
-<li>Any chance, from always to 0.001% and lower.</li>
-<li>Items, experience or both. Experience comes as orbs, so Mending works.</li>
-<li>Fortune and Looting work at any level, also modded levels up to 255.</li>
-<li>No drops with Silk Touch, unless you allow it for a rule or let its level raise the chance.</li>
-<li>A rule can need a tool of a set tier, like mining an ore.</li>
-<li>Chosen tools, or a tag of tools, can multiply the chance of a rule.</li>
-<li>Rules for items of mods that are not installed are skipped without warnings, so one config can serve several modpacks.</li>
-<li>Drop on the ground or straight into the inventory.</li>
-<li>A cooldown per player.</li>
-<li>Limit a rule to a height, dimension or biome, checked at the exact block.</li>
-<li>Every rule rolls on its own.</li>
-</ul>
-</div>
-<p><span style="font-size: 14pt;"><strong>Cobblemon</strong></span></p>
-<div class="spoiler">
-<ul>
-<li>With <a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/cobblemon" target="_blank" rel="nofollow noopener">Cobblemon</a> installed, rules can reward defeated and caught Pok&eacute;mon, by type or by species.</li>
-<li>Defeated means killed or beaten in battle.</li>
-<li>A Fire/Flying Pok&eacute;mon rolls for both types.</li>
-<li>Cobblemon is optional.</li>
-</ul>
-</div>
-<p><span style="font-size: 14pt;"><strong>JEI tab</strong></span></p>
-<div class="spoiler">
-<ul>
-<li>With <a style="color: #3598db;" href="https://www.curseforge.com/minecraft/mc-mods/jei" target="_blank" rel="nofollow noopener">JEI</a> installed, a Random Drop tab shows every rule: look up an item to see where it drops and how often.</li>
-<li>The tab is built from the player's own copy of the config, so modpacks should ship the config.</li>
-</ul>
-</div>
-<h2><span style="color: #b96ad9; font-size: 18pt;">More information</span></h2>
 <p><span style="font-size: 14pt;"><strong>Config</strong></span></p>
 <div class="spoiler">
 <ul>
-<li>All rules are in <strong>config/Nekoro/random_drop.json</strong>.</li>
-<li>The file explains every option and has commented examples, including the setup of my modpack. Remove the // in front of a line to turn it on.</li>
-</ul>
-<p>A 2% chance of flint from any stone, a 0.2% chance of a diamond from deepslate below Y -40, and a 0.5% chance of a coin from every Fire Pok&eacute;mon you defeat in the Nether:</p>
-<pre>{
-  "rules": [
-    { "source": "block", "match": "#c:stones", "item": "minecraft:flint", "chance": 0.02 },
-    { "source": "block", "match": "minecraft:deepslate", "item": "minecraft:diamond", "chance": 0.002, "max_y": -40 },
-    { "source": "pokemon_kill", "type": "fire", "item": "nekorocoins:coin041", "chance": 0.005, "dimension": "minecraft:the_nether" }
-  ]
-}</pre>
-</div>
-<p><span style="font-size: 14pt;"><strong>Commands</strong></span></p>
-<div class="spoiler">
-<ul>
-<li><strong>/randomdrop reload:</strong> load the config again without restarting. /reload does it too and also refreshes the JEI tab.</li>
-<li><strong>/randomdrop list:</strong> show all active rules.</li>
-<li>Both need operator permissions.</li>
+<li>config/Nekoro/random_drop.json: every rule, with explanations and examples.</li>
+<li>/randomdrop reload: loads the config again.</li>
+<li>/randomdrop list: shows the active rules.</li>
 </ul>
 </div>
 <p><span style="font-size: 14pt;"><strong>Legal</strong></span></p>
 <div class="spoiler">
 <ul>
-<li>Mod by Alolan Xardas, released under the MIT License.</li>
-<li>I use AI (Claude) mainly for coding. I draw the pixel art myself.</li>
+<li>MIT License.</li>
+<li>The code is written with AI (Claude).</li>
 </ul>
 </div>
