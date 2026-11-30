@@ -91,8 +91,8 @@ public final class RandomDropCategory implements IRecipeCategory<DropDisplay> {
         } else if (recipe.sourceIcon() != null) {
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 1, ROW).addItemStack(recipe.sourceIcon()).setStandardSlotBackground();
         }
-        if (recipe.output() != null) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 55, ROW).addItemStack(recipe.output()).setOutputSlotBackground();
+        if (!recipe.outputs().isEmpty()) {
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 55, ROW).addItemStacks(recipe.outputs()).setOutputSlotBackground();
         }
     }
 

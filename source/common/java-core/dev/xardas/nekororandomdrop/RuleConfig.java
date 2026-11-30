@@ -25,9 +25,12 @@ import net.minecraft.world.item.Item;
 
 import dev.xardas.nekororandomdrop.compat.VersionCompat;
 
-/** Reads config/Nekoro/random_drop.json (config/Nekoro holds the configs of all Nekoro mods). Comments are allowed. */
+/**
+ * Reads config/Nekoro/RandomDrop/rules.json and the pools in config/Nekoro/RandomDrop/pools (config/Nekoro holds the
+ * configs of all Nekoro mods). Comments are allowed.
+ */
 public final class RuleConfig {
-    public static final String FILE_NAME = "random_drop.json";
+    public static final String FILE_NAME = "rules.json";
 
     private static Path configDir = Path.of("config");
 
@@ -35,7 +38,7 @@ public final class RuleConfig {
     private static Map<Rule.Source, List<Rule>> bySource = new EnumMap<>(Rule.Source.class);
     private static double silkTouchBonusPerLevel = 1;
 
-    public record Result(int loaded, int skipped) { }
+    public record Result(int loaded, int skipped, int pools) { }
 
     private record Read(int skipped, double silkTouchBonusPerLevel) { }
 
@@ -70,8 +73,8 @@ public final class RuleConfig {
         bySource = grouped;
         silkTouchBonusPerLevel = read.silkTouchBonusPerLevel();
         Rewards.clearCooldowns();
-        RandomDrop.LOGGER.info("Loaded {} random drop rules ({} skipped)", loaded.size(), skipped);
-        return new Result(loaded.size(), skipped);
+        RandomDrop.LOGGER.info("Loaded {} random drop rules ({} skipped) and {} pools", loaded.size(), skipped, Pools.names().size());
+        return new Result(loaded.size(), skipped, Pools.names().size());
     }
 
     /** Reads the file without touching the active rules (used by the JEI tab). */
@@ -83,7 +86,9 @@ public final class RuleConfig {
 
     /** Fills {@code loaded} from the file, creating it first if missing. */
     private static Read read(List<Rule> loaded) {
-        Path path = configDir.resolve("Nekoro").resolve(FILE_NAME);
+        Path folder = configDir.resolve("Nekoro").resolve("RandomDrop");
+        Path path = folder.resolve(FILE_NAME);
+        Pools.load(folder.resolve("pools"));
         int skipped = 0;
         double silkBonus = 1;
         try {
@@ -162,8 +167,13 @@ public final class RuleConfig {
             if (!BuiltInRegistries.ITEM.containsKey(id) && !hasNamespace(id.getNamespace())) throw new MissingMod();
             item = BuiltInRegistries.ITEM.getOptional(id).orElseThrow(() -> new IllegalArgumentException("unknown item " + id));
         }
+        String pool = o.has("pool") ? o.get("pool").getAsString().toLowerCase(Locale.ROOT) : null;
+        if (pool != null && !Pools.exists(pool)) throw new IllegalArgumentException("no pool " + pool + " in RandomDrop/pools");
+        ResourceLocation lootTable = o.has("loot_table") ? VersionCompat.id(o.get("loot_table").getAsString()) : null;
+        int gives = (item != null ? 1 : 0) + (pool != null ? 1 : 0) + (lootTable != null ? 1 : 0);
+        if (gives > 1) throw new IllegalArgumentException("use only one of \"item\", \"pool\" and \"loot_table\"");
         int xp = o.has("xp") ? o.get("xp").getAsInt() : 0;
-        if (item == null && xp <= 0) throw new IllegalArgumentException("rule gives nothing: set \"item\" or \"xp\"");
+        if (gives == 0 && xp <= 0) throw new IllegalArgumentException("rule gives nothing: set \"item\", \"pool\", \"loot_table\" or \"xp\"");
 
         int minY = o.has("min_y") ? o.get("min_y").getAsInt() : Integer.MIN_VALUE;
         int maxY = o.has("max_y") ? o.get("max_y").getAsInt() : Integer.MAX_VALUE;
@@ -190,7 +200,7 @@ public final class RuleConfig {
             }
         }
 
-        return new Rule(index, source, ids, tags, types, item,
+        return new Rule(index, source, ids, tags, types, item, pool, lootTable,
                 o.has("count") ? Math.max(1, o.get("count").getAsInt()) : 1,
                 o.has("chance") ? o.get("chance").getAsDouble() : 1.0,
                 xp,

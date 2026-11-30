@@ -6,6 +6,7 @@
   "description": "Extra random drops from blocks and mobs, set up in a config file. Optional Cobblemon support for drops from defeated and caught Pokemon.",
   "authors": ["Alolan Xardas"],
   "license": "MIT",
+  "icon": "assets/nekororandomdrop/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.xardas.nekororandomdrop.NekoroRandomDropFabric"],

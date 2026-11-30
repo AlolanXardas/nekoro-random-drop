@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Block;
 import dev.xardas.nekororandomdrop.compat.VersionCompat;
 
 /** One rule, prepared for the JEI tab: what it comes from, what it gives and the text under it. */
-public record DropDisplay(List<ItemStack> sources, ItemStack sourceIcon, ItemStack output,
+public record DropDisplay(List<ItemStack> sources, ItemStack sourceIcon, List<ItemStack> outputs,
                           Component chance, List<Component> lines) {
 
     private static final String KEY = "jei.nekororandomdrop.";
@@ -73,8 +73,20 @@ public record DropDisplay(List<ItemStack> sources, ItemStack sourceIcon, ItemSta
                 : Component.translatable(KEY + "chance", percent(rule.chance()));
         if (rule.xp() > 0) chance = Component.translatable(KEY + "with_xp", chance, rule.xp());
 
-        ItemStack output = rule.item() == null ? null : new ItemStack(rule.item(), rule.count());
-        return new DropDisplay(sources, icon, output, chance, lines);
+        List<ItemStack> outputs = new ArrayList<>();
+        if (rule.item() != null) {
+            outputs.add(new ItemStack(rule.item(), rule.count()));
+        } else if (rule.pool() != null) {
+            List<Item> items = Pools.resolve(rule.pool()).items();
+            for (Item item : items) outputs.add(new ItemStack(item));
+            String key = rule.count() > 1 ? "pool_many" : "pool";
+            lines.add(Component.translatable(KEY + key, rule.pool(), items.size(), rule.count()));
+        } else if (rule.lootTable() != null) {
+            outputs.add(new ItemStack(Items.CHEST));
+            String key = rule.count() > 1 ? "loot_table_many" : "loot_table";
+            lines.add(Component.translatable(KEY + key, rule.lootTable().toString(), rule.count()));
+        }
+        return new DropDisplay(sources, icon, outputs, chance, lines);
     }
 
     private static Set<Block> blocks(Rule rule) {

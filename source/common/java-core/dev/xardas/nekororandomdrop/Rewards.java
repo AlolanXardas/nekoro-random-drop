@@ -13,6 +13,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
+import dev.xardas.nekororandomdrop.compat.VersionCompat;
+
 /** Rolls a rule and hands out the items and xp. */
 public final class Rewards {
     private static final Map<UUID, Map<Integer, Integer>> lastReward = new HashMap<>();
@@ -47,30 +49,49 @@ public final class Rewards {
         if (random.nextDouble() >= chance) return;
         if (rule.cooldown() > 0 && player != null) lastReward.get(player.getUUID()).put(rule.index(), now);
 
+        // same formula as vanilla ore drops, so any level works (modded enchantments go up to 255)
+        int multiplier = rule.bonus() == Rule.Bonus.MULTIPLY && bonusLevel > 0
+                ? Math.max(0, random.nextInt(bonusLevel + 2) - 1) + 1 : 1;
         if (rule.item() != null) {
-            long count = rule.count();
-            if (rule.bonus() == Rule.Bonus.MULTIPLY && bonusLevel > 0) {
-                // same formula as vanilla ore drops, so any level works (modded enchantments go up to 255)
-                count *= Math.max(0, random.nextInt(bonusLevel + 2) - 1) + 1;
+            give(rule, level, pos, player, new ItemStack(rule.item()), (long) rule.count() * multiplier, drops);
+        } else if (rule.pool() != null) {
+            Pools.Resolved pool = Pools.resolve(rule.pool());
+            if (!pool.isEmpty()) {
+                for (int i = 0; i < rule.count(); i++) {
+                    ItemStack stack = pool.pick(random);
+                    give(rule, level, pos, player, stack, (long) stack.getCount() * multiplier, drops);
+                }
             }
-            int max = new ItemStack(rule.item()).getMaxStackSize();
-            while (count > 0) {
-                ItemStack stack = new ItemStack(rule.item(), (int) Math.min(count, max));
-                count -= stack.getCount();
-                if (rule.toInventory() && player != null) {
-                    // whatever does not fit is dropped at the player's feet
-                    player.getInventory().placeItemBackInInventory(stack);
-                } else {
-                    ItemEntity entity = new ItemEntity(level, pos.x, pos.y, pos.z, stack);
-                    entity.setDefaultPickUpDelay();
-                    if (drops != null) drops.accept(entity);
-                    else level.addFreshEntity(entity);
+        } else if (rule.lootTable() != null) {
+            for (int i = 0; i < rule.count(); i++) {
+                for (ItemStack stack : VersionCompat.lootTable(level, rule.lootTable(), pos, player)) {
+                    give(rule, level, pos, player, stack, (long) stack.getCount() * multiplier, drops);
                 }
             }
         }
         if (rule.xp() > 0) {
             // always as orbs: xp given directly would skip Mending
             ExperienceOrb.award(level, rule.toInventory() && player != null ? player.position() : pos, rule.xp());
+        }
+    }
+
+    /** Hands out {@code count} of {@code stack} (its components kept), in stacks of the allowed size. */
+    private static void give(Rule rule, ServerLevel level, Vec3 pos, ServerPlayer player, ItemStack stack, long count,
+                             Consumer<ItemEntity> drops) {
+        if (stack.isEmpty()) return;
+        int max = stack.getMaxStackSize();
+        while (count > 0) {
+            ItemStack part = stack.copyWithCount((int) Math.min(count, max));
+            count -= part.getCount();
+            if (rule.toInventory() && player != null) {
+                // whatever does not fit is dropped at the player's feet
+                player.getInventory().placeItemBackInInventory(part);
+            } else {
+                ItemEntity entity = new ItemEntity(level, pos.x, pos.y, pos.z, part);
+                entity.setDefaultPickUpDelay();
+                if (drops != null) drops.accept(entity);
+                else level.addFreshEntity(entity);
+            }
         }
     }
 }

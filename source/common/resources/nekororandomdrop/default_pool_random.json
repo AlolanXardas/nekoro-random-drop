@@ -1,0 +1,28 @@
+// The "random" pool: a rule with "pool": "random" gives one item picked from here.
+// After editing, use /randomdrop reload in game.
+//
+// "entries"  what can come out, each with an optional "weight" (default 1) and "count" (default 1, or [min, max]):
+//            "*"             every item in the game
+//            "modid:*"       every item of one mod, for example "cobblemon:*"
+//            "*:*_spawn_egg" * stands for any text: here every spawn egg of every mod
+//            "#tag"          every item of a tag, for example "#c:ingots"
+//            "minecraft:egg" one item
+//            A weight is shared by the items it stands for: { "item": "#c:gems", "weight": 10 } gives the whole tag
+//            the same chance as ten single items. Leave only the entries you want for a whitelist.
+// "exclude"  items taken out again (the same forms): the blacklist.
+{
+  "entries": [
+    "*"
+  ],
+  "exclude": [
+    // cannot be got in survival
+    "minecraft:air", "minecraft:barrier", "minecraft:light", "minecraft:structure_void", "minecraft:bedrock",
+    "minecraft:command_block", "minecraft:chain_command_block", "minecraft:repeating_command_block",
+    "minecraft:command_block_minecart", "minecraft:structure_block", "minecraft:jigsaw", "minecraft:debug_stick",
+    "minecraft:knowledge_book", "minecraft:spawner", "minecraft:trial_spawner", "minecraft:vault",
+    "minecraft:end_portal_frame", "minecraft:reinforced_deepslate", "minecraft:budding_amethyst",
+    "minecraft:petrified_oak_slab", "minecraft:farmland", "minecraft:dirt_path", "minecraft:frogspawn",
+    "minecraft:player_head", "minecraft:test_block", "minecraft:test_instance_block",
+    "*:*_spawn_egg", "#c:hidden_from_recipe_viewers"
+  ]
+}

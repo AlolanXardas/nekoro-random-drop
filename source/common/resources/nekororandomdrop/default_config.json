@@ -6,7 +6,11 @@
 //                Pokemon rules: species ids, optional (for example "cobblemon:pikachu")
 // "type"         Pokemon rules only, optional: "fire" or ["fire", "water"]
 // "item"         item to give (can be left out if the rule only gives xp)
-// "count"        how many items, default 1
+// "pool"         instead of "item": one item picked from a pool in the pools folder next to this file,
+//                for example "random" (pools/random.json: any item in the game) or "treasure"
+// "loot_table"   instead of "item": the loot of a loot table, as if a chest were opened, for example
+//                "minecraft:chests/simple_dungeon" (tables of blocks and mobs do not work here)
+// "count"        how many items, default 1 (with "pool" or "loot_table": how many times it is rolled)
 // "chance"       0.0 to 1.0, default 1.0 (always). 0.005 is 0.5%
 // "xp"           experience points, default 0
 // "bonus"        how Fortune (blocks) or Looting (mobs) helps, default "multiply":

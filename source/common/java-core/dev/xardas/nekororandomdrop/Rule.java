@@ -26,6 +26,8 @@ public record Rule(
         List<ResourceLocation> tags,
         Set<String> types,
         Item item,
+        String pool,
+        ResourceLocation lootTable,
         int count,
         double chance,
         int xp,
@@ -124,8 +126,11 @@ public record Rule(
         if (!tags.isEmpty()) sb.append(" #").append(tags);
         if (!types.isEmpty()) sb.append(" type ").append(types);
         sb.append(" -> ");
+        boolean gives = item != null || pool != null || lootTable != null;
         if (item != null) sb.append(count).append("x ").append(BuiltInRegistries.ITEM.getKey(item));
-        if (xp > 0) sb.append(item != null ? " + " : "").append(xp).append(" xp");
+        if (pool != null) sb.append(count > 1 ? count + "x " : "").append("pool ").append(pool);
+        if (lootTable != null) sb.append(count > 1 ? count + "x " : "").append("loot table ").append(lootTable);
+        if (xp > 0) sb.append(gives ? " + " : "").append(xp).append(" xp");
         sb.append(String.format(Locale.ROOT, " (%s%%)", trim(chance * 100)));
         if (cooldown > 0) sb.append(" cooldown ").append(cooldown);
         if (minTool != null) sb.append(" needs ").append(minTool).append(" tool");

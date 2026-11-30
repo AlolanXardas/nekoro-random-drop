@@ -89,4 +89,31 @@ public final class VersionCompat {
         }
         return spawnEggs.get(type);
     }
+
+    private static final java.util.Set<ResourceLocation> BROKEN_TABLES = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * One roll of a loot table, as if a chest were opened at {@code pos} by the player. Unknown tables give nothing;
+     * tables that need more than a chest (a block or a killed mob) give nothing and are named once in the log.
+     */
+    public static java.util.List<ItemStack> lootTable(ServerLevel level, ResourceLocation id, net.minecraft.world.phys.Vec3 pos,
+                                                      net.minecraft.server.level.ServerPlayer player) {
+        net.minecraft.world.level.storage.loot.LootTable table = level.getServer().reloadableRegistries()
+                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, id));
+        if (table == net.minecraft.world.level.storage.loot.LootTable.EMPTY) return java.util.List.of();
+        try {
+            net.minecraft.world.level.storage.loot.LootParams.Builder params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, pos);
+            if (player != null) {
+                params.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, player)
+                        .withLuck(player.getLuck());
+            }
+            return table.getRandomItems(params.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST));
+        } catch (RuntimeException e) {
+            if (BROKEN_TABLES.add(id)) {
+                dev.xardas.nekororandomdrop.RandomDrop.LOGGER.warn("Loot table {} cannot be used like a chest: {}", id, e.getMessage());
+            }
+            return java.util.List.of();
+        }
+    }
 }

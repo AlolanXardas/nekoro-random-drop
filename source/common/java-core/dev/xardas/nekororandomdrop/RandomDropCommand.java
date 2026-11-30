@@ -14,7 +14,7 @@ public final class RandomDropCommand {
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("reload").executes(ctx -> {
                     RuleConfig.Result result = RuleConfig.load();
-                    String text = "Nekoro Random Drop: loaded " + result.loaded() + " rules"
+                    String text = "Nekoro Random Drop: loaded " + result.loaded() + " rules and " + result.pools() + " pools"
                             + (result.skipped() > 0 ? ", skipped " + result.skipped() + " (see the log)" : "");
                     ctx.getSource().sendSuccess(() -> Component.literal(text), true);
                     return result.loaded();

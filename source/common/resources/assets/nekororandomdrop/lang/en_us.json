@@ -23,5 +23,9 @@
   "jei.nekororandomdrop.place.y_above": "Y %s or higher",
   "jei.nekororandomdrop.place.y_below": "Y %s or lower",
   "jei.nekororandomdrop.place.dimension": "in %s",
-  "jei.nekororandomdrop.place.biome": "biome: %s"
+  "jei.nekororandomdrop.place.biome": "biome: %s",
+  "jei.nekororandomdrop.pool": "One item from pool %s (%s items)",
+  "jei.nekororandomdrop.pool_many": "%3$s items from pool %1$s (%2$s items)",
+  "jei.nekororandomdrop.loot_table": "Loot from %s",
+  "jei.nekororandomdrop.loot_table_many": "Loot from %s, %s times"
 }

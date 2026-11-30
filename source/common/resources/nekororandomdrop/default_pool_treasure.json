@@ -1,0 +1,14 @@
+// An example pool. A rule with "pool": "treasure" gives one item picked from here.
+// Every .json file in this folder is a pool named after the file. Delete this one if you do not need it.
+// The forms are explained in random.json.
+{
+  "entries": [
+    { "item": "minecraft:diamond", "weight": 1 },
+    { "item": "minecraft:emerald", "weight": 3, "count": [1, 3] },
+    { "item": "#c:ingots", "weight": 10, "count": [2, 5] },
+    { "item": "minecraft:golden_apple", "weight": 2 }
+  ],
+  "exclude": [
+    "minecraft:netherite_ingot"
+  ]
+}
