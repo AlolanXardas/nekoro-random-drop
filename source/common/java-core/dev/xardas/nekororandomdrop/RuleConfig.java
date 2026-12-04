@@ -170,10 +170,43 @@ public final class RuleConfig {
         String pool = o.has("pool") ? o.get("pool").getAsString().toLowerCase(Locale.ROOT) : null;
         if (pool != null && !Pools.exists(pool)) throw new IllegalArgumentException("no pool " + pool + " in RandomDrop/pools");
         ResourceLocation lootTable = o.has("loot_table") ? VersionCompat.id(o.get("loot_table").getAsString()) : null;
-        int gives = (item != null ? 1 : 0) + (pool != null ? 1 : 0) + (lootTable != null ? 1 : 0);
-        if (gives > 1) throw new IllegalArgumentException("use only one of \"item\", \"pool\" and \"loot_table\"");
+        Rule.PokemonSpawn spawnPokemon = null;
+        if (o.has("spawn_pokemon")) {
+            // a rule for Cobblemon is skipped quietly without it, like items of missing mods
+            if (!hasNamespace("cobblemon")) throw new MissingMod();
+            JsonObject p = o.getAsJsonObject("spawn_pokemon");
+            Set<String> pokemonTypes = new HashSet<>();
+            for (String t : strings(p, "types")) pokemonTypes.add(t.toLowerCase(Locale.ROOT));
+            if (pokemonTypes.isEmpty()) throw new IllegalArgumentException("\"spawn_pokemon\" needs \"types\"");
+            int min = 5, max = 20;
+            if (p.has("level")) {
+                JsonElement l = p.get("level");
+                if (l.isJsonArray()) {
+                    min = l.getAsJsonArray().get(0).getAsInt();
+                    max = l.getAsJsonArray().get(l.getAsJsonArray().size() - 1).getAsInt();
+                } else {
+                    min = max = l.getAsInt();
+                }
+            }
+            min = Math.max(1, Math.min(100, min));
+            max = Math.max(min, Math.min(100, max));
+            spawnPokemon = new Rule.PokemonSpawn(Set.copyOf(pokemonTypes), min, max);
+        }
+        // "spawn_mob": one mob of the list appears (user, 2026-12-03)
+        List<net.minecraft.world.entity.EntityType<?>> mobs = new ArrayList<>();
+        for (String m : strings(o, "spawn_mob")) {
+            ResourceLocation id = VersionCompat.id(m);
+            if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
+                if (!hasNamespace(id.getNamespace())) throw new MissingMod();
+                throw new IllegalArgumentException("unknown mob " + id);
+            }
+            mobs.add(BuiltInRegistries.ENTITY_TYPE.get(id));
+        }
+        int gives = (item != null ? 1 : 0) + (pool != null ? 1 : 0) + (lootTable != null ? 1 : 0) + (spawnPokemon != null ? 1 : 0)
+                + (mobs.isEmpty() ? 0 : 1);
+        if (gives > 1) throw new IllegalArgumentException("use only one of \"item\", \"pool\", \"loot_table\", \"spawn_pokemon\" and \"spawn_mob\"");
         int xp = o.has("xp") ? o.get("xp").getAsInt() : 0;
-        if (gives == 0 && xp <= 0) throw new IllegalArgumentException("rule gives nothing: set \"item\", \"pool\", \"loot_table\" or \"xp\"");
+        if (gives == 0 && xp <= 0) throw new IllegalArgumentException("rule gives nothing: set \"item\", \"pool\", \"loot_table\", \"spawn_pokemon\", \"spawn_mob\" or \"xp\"");
 
         int minY = o.has("min_y") ? o.get("min_y").getAsInt() : Integer.MIN_VALUE;
         int maxY = o.has("max_y") ? o.get("max_y").getAsInt() : Integer.MAX_VALUE;
@@ -200,6 +233,19 @@ public final class RuleConfig {
             }
         }
 
+        Map<String, Integer> skillLevels = new java.util.LinkedHashMap<>();
+        if (o.has("skill_level")) {
+            for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("skill_level").entrySet()) {
+                skillLevels.put(e.getKey().toLowerCase(Locale.ROOT), Math.max(0, e.getValue().getAsInt()));
+            }
+        }
+        Map<String, Double> skillBonus = new java.util.LinkedHashMap<>();
+        if (o.has("skill_bonus")) {
+            for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("skill_bonus").entrySet()) {
+                skillBonus.put(e.getKey().toLowerCase(Locale.ROOT), e.getValue().getAsDouble());
+            }
+        }
+
         return new Rule(index, source, ids, tags, types, item, pool, lootTable,
                 o.has("count") ? Math.max(1, o.get("count").getAsInt()) : 1,
                 o.has("chance") ? o.get("chance").getAsDouble() : 1.0,
@@ -209,7 +255,8 @@ public final class RuleConfig {
                 !o.has("player_only") || o.get("player_only").getAsBoolean(),
                 o.has("to_inventory") && o.get("to_inventory").getAsBoolean(),
                 o.has("cooldown") ? Math.max(0, o.get("cooldown").getAsInt()) : 0,
-                minY, maxY, dimensions, biomeIds, biomeTags, minTool, List.copyOf(toolBonus));
+                minY, maxY, dimensions, biomeIds, biomeTags, minTool, List.copyOf(toolBonus),
+                Map.copyOf(skillLevels), Map.copyOf(skillBonus), spawnPokemon, List.copyOf(mobs));
     }
 
     /** true, false or "bonus". */

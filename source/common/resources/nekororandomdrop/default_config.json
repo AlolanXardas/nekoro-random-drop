@@ -10,7 +10,11 @@
 //                for example "random" (pools/random.json: any item in the game) or "treasure"
 // "loot_table"   instead of "item": the loot of a loot table, as if a chest were opened, for example
 //                "minecraft:chests/simple_dungeon" (tables of blocks and mobs do not work here)
-// "count"        how many items, default 1 (with "pool" or "loot_table": how many times it is rolled)
+// "spawn_pokemon" instead of "item", with Cobblemon: a wild Pokemon appears, { "types": ["rock", "ground"], "level": [5, 25] }
+//                (only basic species, never legendary, mythical, ultra beast or paradox Pokemon)
+// "spawn_mob"    instead of "item": a mob appears, "minecraft:silverfish" or a list (one of them is picked)
+// "count"        how many items, default 1 (with "pool" or "loot_table": how many times it is rolled;
+//                with "spawn_pokemon" or "spawn_mob": how many appear)
 // "chance"       0.0 to 1.0, default 1.0 (always). 0.005 is 0.5%
 // "xp"           experience points, default 0
 // "bonus"        how Fortune (blocks) or Looting (mobs) helps, default "multiply":
@@ -28,6 +32,10 @@
 // "min_tool"     the tool (blocks) or weapon (mobs) must be at least this tier: "wood", "stone", "iron",
 //                "diamond" or "netherite". E.g. "iron" for diamonds, like mining a diamond ore
 // "tool_bonus"   tools that multiply the chance: { "minecraft:iron_pickaxe": 2 } or a tag { "#minecraft:pickaxes": 1.5 }
+// "skill_level"  with Nekoro RPG: skill levels the player needs, { "mining": 10 } (ignored without Nekoro RPG)
+// "skill_bonus"  with Nekoro RPG: the chance grows with a skill level, { "mining": 0.01 } = +1 % of the chance per
+//                level (level 50: x1.5). Skills: mining, woodcutting, farming, fishing, melee, archery, defense,
+//                agility, taming, husbandry, cooking, smithing, enchanting
 //
 // A rule whose item comes from a mod that is not installed is left out without a warning.
 //
@@ -42,6 +50,8 @@
   "silk_touch_bonus_per_level": 1.0,
 
   "rules": [
+    // POKEMON FROM STONE (with Cobblemon): now and then a wild Rock, Ground or Steel Pokemon comes out of mined stone
+    { "source": "block", "match": ["minecraft:stone", "minecraft:deepslate"], "spawn_pokemon": { "types": ["rock", "ground", "steel"], "level": [5, 25] }, "chance": 0.002 },
     // ORES FROM STONE
     // The rules below make mined stone and deepslate drop ores about as often as vanilla ore generation
     // would give them at that height, so they are meant for worlds WITHOUT ores (for example with

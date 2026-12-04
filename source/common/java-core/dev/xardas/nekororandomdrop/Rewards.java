@@ -44,7 +44,9 @@ public final class Rewards {
             if (last != null && now - last < rule.cooldown()) return;
         }
         RandomSource random = level.getRandom();
-        double chance = rule.chance() * chanceFactor;
+        double skill = RpgLink.factor(rule, player);
+        if (skill <= 0) return;
+        double chance = rule.chance() * chanceFactor * skill;
         if (rule.bonus() == Rule.Bonus.CHANCE) chance *= bonusLevel + 1;
         if (random.nextDouble() >= chance) return;
         if (rule.cooldown() > 0 && player != null) lastReward.get(player.getUUID()).put(rule.index(), now);
@@ -61,6 +63,13 @@ public final class Rewards {
                     ItemStack stack = pool.pick(random);
                     give(rule, level, pos, player, stack, (long) stack.getCount() * multiplier, drops);
                 }
+            }
+        } else if (rule.pokemon() != null) {
+            for (int i = 0; i < rule.count(); i++) PokemonSpawner.spawn(rule.pokemon(), level, pos, player, random);
+        } else if (!rule.mobs().isEmpty()) {
+            net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(pos.x, pos.y - 0.5, pos.z);
+            for (int i = 0; i < rule.count(); i++) {
+                rule.mobs().get(random.nextInt(rule.mobs().size())).spawn(level, at, net.minecraft.world.entity.MobSpawnType.EVENT);
             }
         } else if (rule.lootTable() != null) {
             for (int i = 0; i < rule.count(); i++) {

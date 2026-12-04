@@ -3,6 +3,7 @@ package dev.xardas.nekororandomdrop;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
@@ -42,7 +43,14 @@ public record Rule(
         Set<ResourceLocation> biomeIds,
         List<ResourceLocation> biomeTags,
         String minTool,
-        List<ToolBonus> toolBonus) {
+        List<ToolBonus> toolBonus,
+        Map<String, Integer> skillLevels,
+        Map<String, Double> skillBonus,
+        PokemonSpawn pokemon,
+        List<EntityType<?>> mobs) {
+
+    /** "spawn_pokemon": a wild basic Pokemon of one of these types, at a level from minLevel to maxLevel. */
+    public record PokemonSpawn(Set<String> types, int minLevel, int maxLevel) { }
 
     /** "tool_bonus": a tool (item id) or tools (#tag) that multiply the chance. */
     public record ToolBonus(ResourceLocation id, boolean tag, double factor) { }
@@ -126,10 +134,17 @@ public record Rule(
         if (!tags.isEmpty()) sb.append(" #").append(tags);
         if (!types.isEmpty()) sb.append(" type ").append(types);
         sb.append(" -> ");
-        boolean gives = item != null || pool != null || lootTable != null;
+        boolean gives = item != null || pool != null || lootTable != null || pokemon != null || !mobs.isEmpty();
         if (item != null) sb.append(count).append("x ").append(BuiltInRegistries.ITEM.getKey(item));
         if (pool != null) sb.append(count > 1 ? count + "x " : "").append("pool ").append(pool);
         if (lootTable != null) sb.append(count > 1 ? count + "x " : "").append("loot table ").append(lootTable);
+        if (pokemon != null) sb.append(count > 1 ? count + "x " : "").append("Pokemon of type ").append(pokemon.types())
+                .append(" level ").append(pokemon.minLevel()).append("..").append(pokemon.maxLevel());
+        if (!mobs.isEmpty()) {
+            List<String> names = new ArrayList<>();
+            for (EntityType<?> type : mobs) names.add(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+            sb.append(count > 1 ? count + "x " : "").append("mob ").append(names);
+        }
         if (xp > 0) sb.append(gives ? " + " : "").append(xp).append(" xp");
         sb.append(String.format(Locale.ROOT, " (%s%%)", trim(chance * 100)));
         if (cooldown > 0) sb.append(" cooldown ").append(cooldown);
@@ -137,6 +152,8 @@ public record Rule(
         for (ToolBonus bonus : toolBonus) {
             sb.append(" x").append(trim(bonus.factor())).append(" with ").append(bonus.tag() ? "#" : "").append(bonus.id());
         }
+        skillLevels.forEach((skill, lvl) -> sb.append(" needs ").append(skill).append(' ').append(lvl));
+        skillBonus.forEach((skill, per) -> sb.append(" +").append(trim(per * 100)).append("% per ").append(skill).append(" level"));
         if (hasMinY() && hasMaxY()) sb.append(" y ").append(minY).append("..").append(maxY);
         else if (hasMinY()) sb.append(" y >= ").append(minY);
         else if (hasMaxY()) sb.append(" y <= ").append(maxY);

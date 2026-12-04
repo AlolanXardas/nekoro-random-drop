@@ -2,8 +2,8 @@
   "jei.nekororandomdrop.title": "Random Drop",
   "jei.nekororandomdrop.source.block": "Mining: %s",
   "jei.nekororandomdrop.source.mob": "Killing: %s",
-  "jei.nekororandomdrop.source.pokemon_defeated": "Defeating %s Pokémon",
-  "jei.nekororandomdrop.source.pokemon_caught": "Catching %s Pokémon",
+  "jei.nekororandomdrop.source.pokemon_defeated": "Defeating %s Pokemon",
+  "jei.nekororandomdrop.source.pokemon_caught": "Catching %s Pokemon",
   "jei.nekororandomdrop.any": "any",
   "jei.nekororandomdrop.chance": "Chance: %s",
   "jei.nekororandomdrop.always": "Always",
@@ -19,6 +19,8 @@
   "jei.nekororandomdrop.note.to_inventory": "goes to inventory",
   "jei.nekororandomdrop.note.cooldown": "once every %s",
   "jei.nekororandomdrop.note.min_tool": "needs %s tools or better",
+  "jei.nekororandomdrop.note.skill_level": "needs %s level %s",
+  "jei.nekororandomdrop.note.skill_bonus": "%s level raises the chance",
   "jei.nekororandomdrop.place.y_range": "Y %s to %s",
   "jei.nekororandomdrop.place.y_above": "Y %s or higher",
   "jei.nekororandomdrop.place.y_below": "Y %s or lower",
@@ -27,5 +29,8 @@
   "jei.nekororandomdrop.pool": "One item from pool %s (%s items)",
   "jei.nekororandomdrop.pool_many": "%3$s items from pool %1$s (%2$s items)",
   "jei.nekororandomdrop.loot_table": "Loot from %s",
-  "jei.nekororandomdrop.loot_table_many": "Loot from %s, %s times"
+  "jei.nekororandomdrop.loot_table_many": "Loot from %s, %s times",
+  "jei.nekororandomdrop.pokemon": "A wild %s Pokemon appears, level %s",
+  "jei.nekororandomdrop.mob": "A mob appears: %s",
+  "jei.nekororandomdrop.mob_many": "%2$s mobs appear: %1$s"
 }

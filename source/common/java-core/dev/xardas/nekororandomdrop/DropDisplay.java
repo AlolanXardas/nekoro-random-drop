@@ -62,6 +62,10 @@ public record DropDisplay(List<ItemStack> sources, ItemStack sourceIcon, List<It
         if (!rule.playerOnly()) notes.add(Component.translatable(KEY + "note.any_cause").getString());
         if (rule.toInventory()) notes.add(Component.translatable(KEY + "note.to_inventory").getString());
         if (rule.minTool() != null) notes.add(Component.translatable(KEY + "note.min_tool", capitalize(rule.minTool())).getString());
+        if (RpgLink.present()) {
+            rule.skillLevels().forEach((skill, lvl) -> notes.add(Component.translatable(KEY + "note.skill_level", capitalize(skill), lvl).getString()));
+            rule.skillBonus().forEach((skill, per) -> notes.add(Component.translatable(KEY + "note.skill_bonus", capitalize(skill)).getString()));
+        }
         if (rule.cooldown() > 0) notes.add(Component.translatable(KEY + "note.cooldown", seconds(rule.cooldown())).getString());
         if (!notes.isEmpty()) {
             String text = String.join(", ", notes);
@@ -81,6 +85,24 @@ public record DropDisplay(List<ItemStack> sources, ItemStack sourceIcon, List<It
             for (Item item : items) outputs.add(new ItemStack(item));
             String key = rule.count() > 1 ? "pool_many" : "pool";
             lines.add(Component.translatable(KEY + key, rule.pool(), items.size(), rule.count()));
+        } else if (rule.pokemon() != null) {
+            BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("cobblemon", "poke_ball"))
+                    .ifPresent(ball -> outputs.add(new ItemStack(ball)));
+            List<String> types = new ArrayList<>();
+            for (String t : rule.pokemon().types()) types.add(Character.toUpperCase(t.charAt(0)) + t.substring(1));
+            java.util.Collections.sort(types);
+            String level = rule.pokemon().minLevel() == rule.pokemon().maxLevel() ? Integer.toString(rule.pokemon().minLevel())
+                    : rule.pokemon().minLevel() + "-" + rule.pokemon().maxLevel();
+            lines.add(Component.translatable(KEY + "pokemon", String.join(", ", types), level));
+        } else if (!rule.mobs().isEmpty()) {
+            List<String> names = new ArrayList<>();
+            for (EntityType<?> type : rule.mobs()) {
+                var egg = net.minecraft.world.item.SpawnEggItem.byId(type);
+                if (egg != null) outputs.add(new ItemStack(egg));
+                names.add(type.getDescription().getString());
+            }
+            if (outputs.isEmpty()) outputs.add(new ItemStack(Items.ZOMBIE_HEAD));
+            lines.add(Component.translatable(KEY + (rule.count() > 1 ? "mob_many" : "mob"), String.join(", ", names), rule.count()));
         } else if (rule.lootTable() != null) {
             outputs.add(new ItemStack(Items.CHEST));
             String key = rule.count() > 1 ? "loot_table_many" : "loot_table";
