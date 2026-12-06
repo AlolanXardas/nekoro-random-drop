@@ -5,17 +5,17 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-/** /randomdrop reload and /randomdrop list (operators only). */
+/** drops reload and drops list, as /n drops and /nekoro randomdrop drops (operators only). */
 public final class RandomDropCommand {
     private RandomDropCommand() { }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("randomdrop")
+        NekoroCommands.register(dispatcher, "randomdrop", "drops", false, name -> Commands.literal(name)
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("reload").executes(ctx -> {
                     RuleConfig.Result result = RuleConfig.load();
                     String text = "Nekoro Random Drop: loaded " + result.loaded() + " rules and " + result.pools() + " pools"
-                            + (result.skipped() > 0 ? ", skipped " + result.skipped() + " (see the log)" : "");
+                            + (result.skipped() > 0 ? ", skipped " + result.skipped() + ", see the log" : "");
                     ctx.getSource().sendSuccess(() -> Component.literal(text), true);
                     return result.loaded();
                 }))

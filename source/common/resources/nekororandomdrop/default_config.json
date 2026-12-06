@@ -1,5 +1,5 @@
 // Nekoro Random Drop: extra drops from blocks, mobs and (with Cobblemon) Pokemon.
-// Every rule is rolled on its own. After editing, use /randomdrop reload in game (/reload works too).
+// Every rule is rolled on its own. After editing, use /n drops reload in game (/reload works too).
 //
 // "source"       "block", "mob", "pokemon_kill" (killed or defeated in battle) or "pokemon_catch"
 // "match"        block or entity id, or a tag starting with #. A list works too: ["minecraft:stone", "#c:ores"]

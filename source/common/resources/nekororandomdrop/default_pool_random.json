@@ -1,5 +1,5 @@
 // The "random" pool: a rule with "pool": "random" gives one item picked from here.
-// After editing, use /randomdrop reload in game.
+// After editing, use /n drops reload in game.
 //
 // "entries"  what can come out, each with an optional "weight" (default 1) and "count" (default 1, or [min, max]):
 //            "*"             every item in the game

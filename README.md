@@ -1,6 +1,6 @@
 # Nekoro Random Drop
 
-Extra random drops from mined blocks, killed mobs and (with Cobblemon) defeated or caught Pokémon, all set up in one config file. Rules can be limited to a height range, a dimension or a biome. With JEI installed, a Random Drop tab shows every rule.
+Extra random drops from mined blocks, killed mobs and (with Cobblemon) defeated or caught Pokemon, all set up in one config file. Rules can be limited to a height range, a dimension or a biome. With JEI installed, a Random Drop tab shows every rule.
 
 Made mainly for my Nekoro Pokemon modpack, but it works with any items from any mod.
 
@@ -29,7 +29,7 @@ Cobblemon and JEI are optional.
 }
 ```
 
-Commands: `/randomdrop reload` and `/randomdrop list` (operators only).
+Commands: `/n drops reload` and `/n drops list` (operators only).
 
 ## Building
 

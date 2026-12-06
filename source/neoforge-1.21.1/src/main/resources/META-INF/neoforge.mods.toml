@@ -9,7 +9,7 @@ license = "MIT"
     logoFile = "assets/nekororandomdrop/icon.png"
     logoBlur = false
     authors = "Alolan Xardas"
-    description = "Extra random drops from blocks and mobs, set up in a config file. Optional Cobblemon support for drops from defeated and caught Pokémon."
+    description = "Extra random drops from blocks and mobs, set up in a config file. Optional Cobblemon support for drops from defeated and caught Pokemon."
 
 [[dependencies.nekororandomdrop]]
     modId = "neoforge"
